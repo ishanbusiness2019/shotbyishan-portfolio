@@ -346,3 +346,73 @@ p{margin:0 0 1em}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .js .rv{opacity:1;transform:none}
 }
+
+/* ============================== FEATURED FILM (below hero) */
+.feature{padding-top:clamp(48px,6vw,96px);padding-bottom:clamp(48px,6vw,96px);border-bottom:1px solid var(--line);background:radial-gradient(60% 90% at 100% 0%,rgba(141,176,181,.07),transparent 60%),var(--bg)}
+.feature__grid{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(260px,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.feature__media{border-radius:var(--r);overflow:hidden;background:#000;box-shadow:0 30px 80px -30px rgba(0,0,0,.9)}
+.feature__media .v16,.feature__media .v11,.feature__media .v916{width:100%}
+.v16{aspect-ratio:16/9}.v11{aspect-ratio:1/1}.v916{aspect-ratio:9/16}
+.feature__media video{display:block;width:100%;height:100%;background:#000}
+.feature__poster{position:relative;display:block;width:100%;padding:0;border:0;cursor:pointer;background:#000;isolation:isolate}
+.feature__poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease),filter .6s}
+.feature__poster:hover img{transform:scale(1.03);filter:brightness(1.08)}
+.feature__poster::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.7));pointer-events:none}
+.feature__play{position:absolute;left:clamp(16px,3vw,32px);bottom:clamp(16px,3vw,28px);z-index:2;display:flex;align-items:center;gap:14px;font-weight:600;font-size:15px}
+.feature__play b{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:var(--accent);transition:transform .3s var(--ease)}
+.feature__play svg{width:22px;height:22px;fill:#fff;margin-left:3px}
+.feature__poster:hover .feature__play b{transform:scale(1.08)}
+.feature__poster:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.feature__kicker{margin:0 0 10px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.feature__title{margin:0;font-family:var(--display);font-stretch:66%;font-weight:900;text-transform:uppercase;font-size:clamp(38px,4.6vw,68px);line-height:.92}
+.feature__project{margin:10px 0 22px;color:var(--ink2)}
+.feature__credits{margin:0 0 26px;display:grid;gap:12px;font-size:14px}
+.feature__credits div{display:grid;gap:2px;border-top:1px solid var(--line);padding-top:10px}
+.feature__credits dt{color:var(--ink3);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.feature__credits dd{margin:0;color:var(--ink2);line-height:1.5}
+@media (max-width:900px){.feature__grid{grid-template-columns:1fr}}
+
+/* ============================== FILM GALLERY (justified rows, true aspect ratios) */
+.fgrid{display:flex;flex-wrap:wrap;gap:14px}
+.fgrid::after{content:"";flex-grow:999}
+.fcard{position:relative;flex:var(--q) 1 calc(var(--q) * 280px);aspect-ratio:var(--q);max-height:560px;padding:0;border:0;border-radius:var(--r);overflow:hidden;cursor:pointer;background:var(--bg3);isolation:isolate}
+.fcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.fcard:hover img{transform:scale(1.04)}
+.fcard::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 45%,rgba(0,0,0,.8));pointer-events:none}
+.fcard__meta{position:absolute;left:16px;right:16px;bottom:14px;z-index:3;display:grid;gap:3px;text-align:left}
+.fcard__kind{font-size:12px;color:var(--ink2)}
+.fcard__meta b{font-family:var(--display);font-stretch:74%;font-weight:800;text-transform:uppercase;font-size:18px;line-height:1.08}
+.fcard:hover .sc__play,.fcard:focus-visible .sc__play{opacity:1;transform:none;background:var(--accent);border-color:var(--accent)}
+.fcard:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (max-width:600px){.fcard{flex-basis:calc(var(--q) * 150px)}.fcard__meta b{font-size:14px}.fcard .sc__play{opacity:1;transform:none}}
+
+/* ============================== SOCIAL CONTENT (9:16 gallery) */
+.ig{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px}
+.ig__item{position:relative}
+.ig__btn{position:relative;display:block;width:100%;aspect-ratio:9/16;padding:0;border:0;border-radius:var(--r);overflow:hidden;cursor:pointer;background:var(--bg3);isolation:isolate}
+.ig__bg{position:absolute;inset:-8%;width:116%;height:116%;object-fit:cover;filter:blur(22px) brightness(.45) saturate(1.2)}
+.ig__img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:transform 1.2s var(--ease)}
+.ig__btn:hover .ig__img{transform:scale(1.04)}
+.ig__btn::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 50%,rgba(0,0,0,.85));pointer-events:none}
+.ig__meta{position:absolute;left:12px;right:12px;bottom:40px;z-index:2;display:grid;gap:3px;text-align:left}
+.ig__date{font-size:12px;color:var(--ink3)}
+.ig__meta b{font-size:14px;font-weight:700;line-height:1.25}
+.ig__play{position:absolute;top:12px;right:12px;z-index:2;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:rgba(11,11,12,.5);border:1px solid rgba(255,255,255,.45);backdrop-filter:blur(6px);transition:background .3s,border-color .3s}
+.ig__play svg{width:13px;height:13px;fill:#fff;margin-left:2px}
+.ig__btn:hover .ig__play,.ig__btn:focus-visible .ig__play{background:var(--accent);border-color:var(--accent)}
+.ig__btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.ig__ext{position:absolute;left:12px;bottom:12px;z-index:3;font-size:12px;color:var(--ink2);text-decoration:none}
+.ig__ext:hover{color:var(--ink)}
+.ig__btn.is-fallback{background:linear-gradient(160deg,var(--bg3),var(--bg2))}
+@media (max-width:600px){.ig{grid-template-columns:repeat(2,1fr);gap:10px}.ig__meta b{font-size:13px}}
+
+/* viewer: square clips */
+.viewer__stage .v11{height:min(calc(94vh - 130px),900px);aspect-ratio:1/1;max-width:100%}
+
+/* film section groups + BTS video tiles */
+.fgroup+.fgroup{margin-top:clamp(48px,6vw,80px)}
+.fgroup__head{margin-bottom:18px;display:grid;gap:4px}
+.fgroup__head h3{margin:0;font-family:var(--display);font-stretch:74%;font-weight:800;text-transform:uppercase;font-size:clamp(22px,2.2vw,30px)}
+.fgroup__role{margin:0;color:var(--accent);font-size:14px;font-weight:600}
+.fgroup__note{margin:0;color:var(--ink2);font-size:14px;max-width:70ch}
+.shot__vid{display:block;width:100%;height:auto;background:#000}

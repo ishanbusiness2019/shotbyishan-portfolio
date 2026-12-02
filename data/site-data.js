@@ -46,6 +46,7 @@ window.SITE = {
     "Shotbyishan is a New York-based multidisciplinary filmmaker, creative director and producer with over 11 years of experience across entertainment, television, sports media, documentary production and digital content.",
     "Combining creative direction, cinematography and post-production expertise, his work spans music videos, professional sports coverage, television development, artist content and cinematic storytelling.",
     "As an independent production company owner who has led media departments in both music and sports — as Head of Media & Content Editing at Add Ventures Music with Chris Gotti, and as Head of Media at ClashTV / Clash Basketball — he brings both creative and operational leadership to productions, with experience overseeing content strategy, managing production teams, recruiting creative personnel and executing projects from production through final delivery.",
+    "His film work includes behind-the-scenes production for BALLIN — The Movie, along with the cinematography and editing of its promotional trailers.",
     "His approach combines technical versatility, visual storytelling and a deep understanding of entertainment and media culture."
   ],
 
@@ -132,38 +133,78 @@ window.SITE = {
     }
   ],
 
-  /* ---------------------------------------------------------------- INSTAGRAM REELS
-     All 21 submitted reels, newest first. Instagram blocks automated reading,
-     so captions are not copied here — add a "title" to any reel to label it.
-     Instagram does not allow its thumbnails to be loaded by other sites, so the
-     showcase can use your own frame grab at assets/reels/<id>.webp (or .jpg).
-     Drop a still from a reel there (9:16, ~540×960), then add poster: "assets/reels/<id>.webp"
-     to that reel below. Only reels with a poster or preview appear in the showcase;
-     every reel is always listed in the full archive.
-     preview: optional short muted MP4 loop, e.g. "assets/reels/DJmyYrmvtx5.mp4". */
+  /* ---------------------------------------------------------------- SOCIAL CONTENT (Instagram reels)
+     All 21 submitted reels, newest first. All were published on @clashbasketball (ClashTV / Clash Basketball).
+     title = taken from each post's own caption, or its on-screen text where the caption is generic.
+     poster = the reel's own cover image from Instagram, stored locally in assets/reels/.
+     credit = confirmed personal contribution (shown on each card).
+     showcase: true → also appears in the Selected Work scrolling strip (off by default). */
   reels: [
-    // To bring a reel into the showcase, add  poster: "assets/reels/<id>.webp"  (and optionally preview: "...mp4").
-    { id: "DJmyYrmvtx5", featured: true,  title: "" },
-    { id: "DIegrSLP5H4", featured: true,  title: "" },
-    { id: "DIbXYUKgPLZ", featured: true,  title: "" },
-    { id: "DH6dI8lPBB5", featured: true,  title: "" },
-    { id: "DD5BTcSPV9U", featured: false, title: "" },
-    { id: "DDx1_PcPSeI", featured: false, title: "" },
-    { id: "DBZEsCcvXfK", featured: false, title: "" },
-    { id: "DAJK1xGPo5d", featured: false, title: "" },
-    { id: "C_OiX2ZvAhk", featured: false, title: "" },
-    { id: "C_JQOV4PLJp", featured: false, title: "" },
-    { id: "C-8HBk-tqeb", featured: false, title: "" },
-    { id: "C_JOOztvSEJ", featured: false, title: "" },
-    { id: "C-gfp5avlJg", featured: false, title: "" },
-    { id: "C-VkoHfvWHy", featured: false, title: "" },
-    { id: "C95WWJSPgTZ", featured: false, title: "" },
-    { id: "C9bBvv-Pi2J", featured: false, title: "" },
-    { id: "C9SkG9wPklr", featured: false, title: "" },
-    { id: "C9NZgYIPq_m", featured: false, title: "" },
-    { id: "C9IdarRvIvM", featured: false, title: "" },
-    { id: "C8jyg-ignTO", featured: false, title: "" },
-    { id: "C7iLJQ2NFv5", featured: false, title: "" }
+    { id: "DJmyYrmvtx5", account: "clashbasketball", credit: "Shot & edited", date: "May 2025", title: "NYC summer streetball — Clash Cup & 1v1s", poster: "assets/reels/DJmyYrmvtx5.webp" },
+    { id: "DIegrSLP5H4", account: "clashbasketball", credit: "Shot & edited", date: "Apr 2025", title: "Sheababy interviews Shiggy — Nassau Coliseum", poster: "assets/reels/DIegrSLP5H4.webp" },
+    { id: "DIbXYUKgPLZ", account: "clashbasketball", credit: "Shot & edited", date: "Apr 2025", title: "Dylan Mingo — Long Island MVP", poster: "assets/reels/DIbXYUKgPLZ.webp" },
+    { id: "DH6dI8lPBB5", account: "clashbasketball", credit: "Shot & edited", date: "Apr 2025", title: "Clash Youth Girls Combine", poster: "assets/reels/DH6dI8lPBB5.webp" },
+    { id: "DD5BTcSPV9U", account: "clashbasketball", credit: "Shot & edited", date: "Dec 2024", title: "Clash Pro League Championship — City Slammers vs. Skywalkers", poster: "assets/reels/DD5BTcSPV9U.webp" },
+    { id: "DDx1_PcPSeI", account: "clashbasketball", credit: "Shot & edited", date: "Dec 2024", title: "Clash Pro League — The battle for the title", poster: "assets/reels/DDx1_PcPSeI.webp" },
+    { id: "DBZEsCcvXfK", account: "clashbasketball", credit: "Shot & edited", date: "Oct 2024", title: "Clash Pro League — Meet the 8 teams", poster: "assets/reels/DBZEsCcvXfK.webp" },
+    { id: "DAJK1xGPo5d", account: "clashbasketball", credit: "Shot & edited", date: "Sep 2024", title: "ClashTV One on One Games — Series debut", poster: "assets/reels/DAJK1xGPo5d.webp" },
+    { id: "C_OiX2ZvAhk", account: "clashbasketball", credit: "Shot & edited", date: "Aug 2024", title: "ClashTV 2nd annual event — Highlights", poster: "assets/reels/C_OiX2ZvAhk.webp" },
+    { id: "C_JQOV4PLJp", account: "clashbasketball", credit: "Shot & edited", date: "Aug 2024", title: "Announcer Spotlight — Cha-Ching, “Mr. Gimme Three”", poster: "assets/reels/C_JQOV4PLJp.webp" },
+    { id: "C-8HBk-tqeb", account: "clashbasketball", credit: "Shot & edited", date: "Aug 2024", title: "Clash Cup 2024 — Opening day", poster: "assets/reels/C-8HBk-tqeb.webp" },
+    { id: "C_JOOztvSEJ", account: "clashbasketball", credit: "Shot & edited", date: "Aug 2024", title: "ClashTV — The ultimate streetball experience", poster: "assets/reels/C_JOOztvSEJ.webp" },
+    { id: "C-gfp5avlJg", account: "clashbasketball", credit: "Shot & edited", date: "Aug 2024", title: "ClashTV street basketball coverage — with Sebastian Telfair", poster: "assets/reels/C-gfp5avlJg.webp" },
+    { id: "C-VkoHfvWHy", account: "clashbasketball", credit: "Shot & edited", date: "Aug 2024", title: "ClashTV — Streetball action", poster: "assets/reels/C-VkoHfvWHy.webp" },
+    { id: "C95WWJSPgTZ", account: "clashbasketball", credit: "Shot & edited", date: "Jul 2024", title: "ClashTV — “We got you covered”", poster: "assets/reels/C95WWJSPgTZ.webp" },
+    { id: "C9bBvv-Pi2J", account: "clashbasketball", credit: "Shot & edited", date: "Jul 2024", title: "ClashTV — “Back at it again”", poster: "assets/reels/C9bBvv-Pi2J.webp" },
+    { id: "C9SkG9wPklr", account: "clashbasketball", credit: "Shot & edited", date: "Jul 2024", title: "ClashTV — “Back with another one”", poster: "assets/reels/C9SkG9wPklr.webp" },
+    { id: "C9NZgYIPq_m", account: "clashbasketball", credit: "Shot & edited", date: "Jul 2024", title: "Fat Joe with Spotlight Player Leaky Roof", poster: "assets/reels/C9NZgYIPq_m.webp" },
+    { id: "C9IdarRvIvM", account: "clashbasketball", credit: "Shot & edited", date: "Jul 2024", title: "ClashTV’s first Spotlight Player — Leaky Roof", poster: "assets/reels/C9IdarRvIvM.webp" },
+    { id: "C8jyg-ignTO", account: "clashbasketball", credit: "Shot & edited", date: "Jun 2024", title: "“Who’s ready for some streetball?”", poster: "assets/reels/C8jyg-ignTO.webp" },
+    { id: "C7iLJQ2NFv5", account: "clashbasketball", credit: "Shot & edited", date: "May 2024", title: "Clash Cup 2024 — NYC’s best hoopers", poster: "assets/reels/C7iLJQ2NFv5.webp" }
+  ],
+
+  /* ---------------------------------------------------------------- FILM & NARRATIVE
+     Kept separate from music videos (work) and social content (reels).
+     Credits below are ONLY those shown on screen in the clips themselves.
+     role = YOUR role on the project. Left "" (hidden) until you confirm it — never guessed.
+     Videos are web MP4s in assets/film/ (H.264/AAC, original aspect ratio); poster = a real frame from the clip.
+     ratio: "16:9" | "1:1" | "9:16" */
+  film: {
+    project: "BALLIN — The Movie",
+    role: "Behind-the-Scenes Producer · Promotional Trailer Cinematographer & Editor",
+    onScreenCredits: [
+      ["Director", "Ever Beaumonte"],
+      ["Executive producers", "Rich Black · Chris Gotti Lorenzo"],
+      ["Cast", "Lance Stephenson as “Jaylen King” · Safaree as “Samage” · Tray Chaney as “Detective Hall” · Paullino as “Brenda” · Brenda Paulino as “Malaysia King”"],
+      ["Studio", "ARC Films"]
+    ],
+    featured: {
+      id: "ballin-trailer", title: "BALLIN — Drama Trailer", kind: "Feature film · Trailer",
+      src: "assets/film/ballin-drama-trailer.mp4", poster: "assets/film/ballin-drama-trailer.webp", ratio: "16:9", duration: "0:37"
+    },
+    clips: [
+      { id: "ballin-day-1", title: "Behind the scenes — Day 1", kind: "Behind the scenes", src: "assets/film/day-1-remake.mp4", poster: "assets/film/day-1-remake.webp", ratio: "1:1", duration: "1:04" },
+      { id: "ballin-part-2", title: "Behind the scenes — Part 2", kind: "Behind the scenes", src: "assets/film/pt-2-redo-1.mp4", poster: "assets/film/pt-2-redo-1.webp", ratio: "1:1", duration: "1:01" },
+      { id: "ballin-clip-7", title: "Behind the scenes — Fat Joe, Brenda Paulino, Neek Bucks", kind: "Behind the scenes", src: "assets/film/clip-7.mp4", poster: "assets/film/clip-7.webp", ratio: "1:1", duration: "0:50" },
+      { id: "ballin-clip-5", title: "Behind the scenes — Producers’ session", kind: "Behind the scenes", src: "assets/film/clip-5.mp4", poster: "assets/film/clip-5.webp", ratio: "1:1", duration: "0:45" },
+      { id: "ballin-clip-6", title: "On set with Lance Stephenson", kind: "Behind the scenes · Vertical", src: "assets/film/clip-6.mp4", poster: "assets/film/clip-6.webp", ratio: "9:16", duration: "0:45" },
+      { id: "ballin-rich-kfoxx", title: "Radio promo — Rich Black & K.Foxx, 99 Jamz Miami", kind: "Promo · Vertical", src: "assets/film/rich-and-kfoxx-drop.mp4", poster: "assets/film/rich-and-kfoxx-drop.webp", ratio: "9:16", duration: "0:34" },
+      { id: "ballin-martica", title: "Radio promo — Martica Lopez, Hits 97.3 Miami", kind: "Promo · Vertical", src: "assets/film/martica-drop.mp4", poster: "assets/film/martica-drop.webp", ratio: "9:16", duration: "0:24" }
+    ]
+  },
+
+  /* ---------------------------------------------------------------- COMMERCIAL & ENTERTAINMENT
+     Shown as a second group in the Film section, kept apart from BALLIN, music videos and social.
+     role = YOUR role. "" = hidden until confirmed. */
+  commercial: [
+    {
+      project: "On Impact — Benny Pough", role: "Shot & edited",
+      context: "Book launch content for Benny Pough, former President of Roc Nation Records and former EVP of Epic Records.",
+      clips: [
+        { id: "on-impact-unboxing", title: "On Impact — Unboxing", kind: "Book launch", src: "assets/film/on-impact-unboxing.mp4", poster: "assets/film/on-impact-unboxing.webp", ratio: "16:9", duration: "1:32" },
+        { id: "on-impact-release", title: "On Impact — Book release BTS", kind: "Event coverage · Behind the scenes", src: "assets/film/on-impact-release-event.mp4", poster: "assets/film/on-impact-release-event.webp", ratio: "16:9", duration: "1:00" }
+      ]
+    }
   ],
 
   /* ---------------------------------------------------------------- SHOWCASE
@@ -192,7 +233,7 @@ window.SITE = {
      link = section the tile jumps to. */
   disciplines: [
     { name: "Creative & media leadership", proof: "Head of Media & Content Editing at Add Ventures Music (Chris Gotti). Head of Media at ClashTV / Clash Basketball. Led teams, ran workflows, hired crews.", link: "#experience" },
-    { name: "Television & documentary", proof: "Shot and edited a pilot for “Tales” (BET). Produced the documentary “72 Hours with J Prince.”", link: "#experience" },
+    { name: "Television, film & documentary", proof: "Shot and edited a pilot for “Tales” (BET). Produced the documentary “72 Hours with J Prince.” Behind-the-scenes producer and trailer cinematographer & editor on BALLIN — The Movie.", link: "#film" },
     { name: "Sports media", proof: "Professional basketball content for Clash Basketball, plus athlete-led projects with former NBA player Lance Stephenson.", link: "#work" },
     { name: "Studio, podcast & multi-camera", proof: "Multi-camera studio shows, switching and monitoring. Shot episodes of Maino’s Kitchen Talk, which aired on Fox Soul.", link: "#bts" },
     { name: "Music & artist content", proof: "Directing and shooting for artists across hip-hop and Latin music, from street rap to established names.", link: "#work" },
@@ -247,6 +288,16 @@ window.SITE = {
       ]
     },
     {
+      kind: "Film",
+      role: "Behind-the-Scenes Producer · Promotional Trailer Cinematographer & Editor",
+      org: "BALLIN — The Movie (ARC Films)",
+      points: [
+        "Produced behind-the-scenes content during the film's production",
+        "Shot and edited the film's promotional trailers",
+        "Film directed by Ever Beaumonte; executive producers Rich Black and Chris Gotti Lorenzo"
+      ]
+    },
+    {
       kind: "Documentary",
       role: "Producer",
       org: "“72 Hours with J Prince”",
@@ -280,7 +331,7 @@ window.SITE = {
       org: "Phil Ivey",
       points: [
         "Over six months of production work and collaboration",
-        "Collaborated with Los Angeles–based artists Miracle King and Jazz Laser"
+        "Collaborated with Los Angeles–based artists Miracle King and Jazz Lazr"
       ]
     }
   ],
@@ -304,14 +355,20 @@ window.SITE = {
     production: [
       { name: "Murder Inc.", detail: "Production — with Irv Gotti & Chris Gotti" },
       { name: "BET", detail: "Tales — pilot, shot & edited" },
+      { name: "BALLIN — The Movie", detail: "Behind-the-scenes producer · promotional trailer cinematographer & editor (ARC Films)" },
+      { name: "Benny Pough", detail: "“On Impact” book launch — unboxing & release BTS, shot & edited" },
       { name: "J Prince", detail: "“72 Hours with J Prince” — producer" },
       { name: "Phil Ivey", detail: "6+ months of production" },
       { name: "Kitchen Talk", detail: "Maino’s video podcast, aired on Fox Soul — episode camera & content organization" }
     ],
+    artistsTitle: "Industry executives, artists & collaborators",
+    executives: [
+      { name: "Benny Pough", detail: "Former President, Roc Nation Records · former Executive Vice President, Epic Records" }
+    ],
     artists: [
       "Irv Gotti", "Chris Gotti", "J Prince", "Phil Ivey", "Lance Stephenson",
       "Jim Jones", "Vado", "Maino", "Safaree", "Millyz", "Oue Whop", "Dizzy Banko",
-      "Skippa Don", "The Hoodies", "Miracle King", "Jazz Laser", "Kaly Ocho", "Cristion D'or"
+      "Skippa Don", "The Hoodies", "Miracle King", "Jazz Lazr", "Kaly Ocho", "Cristion D'or", "Rikki Woodz", "Dex Diamond"
     ],
     note: "Selected credits; not an exhaustive list. Listing reflects work performed, not endorsement."
   },
@@ -329,7 +386,12 @@ window.SITE = {
     { src: "assets/img/event-backdrop", w: 1536, h: 2048, caption: "Entertainment industry event", alt: "Three men posing in front of a red and white event step-and-repeat backdrop" },
     { src: "assets/img/court-crew",     w: 1536, h: 2048, caption: "Courtside with cinema cameras", alt: "Two crew members holding cinema cameras on a basketball court at night" },
     { src: "assets/img/event-night", w: 907, h: 948, caption: "Nightlife event coverage", alt: "Camera operator with a rig and shotgun microphone posing with a guest under magenta club lighting" },
-    { src: "assets/img/interview-subject", w: 1440, h: 960, caption: "On-location interview", alt: "Close shot of an interview subject in sunglasses and cap, director in the foreground" }
+    { src: "assets/img/interview-subject", w: 1440, h: 960, caption: "On-location interview", alt: "Close shot of an interview subject in sunglasses and cap, director in the foreground" },
+    { src: "assets/img/red-dragon-field", w: 2000, h: 1333, caption: "On location with a RED Dragon cinema camera", alt: "Black-and-white photo of a camera operator kneeling in a field beside a RED Dragon cinema camera on a tripod" },
+    { video: "assets/bts/interview-set-loop.mp4", src: "assets/bts/interview-set-loop", w: 720, h: 1280, caption: "Interview set — framing the shot", alt: "Camera operator framing a seated interview subject in front of a graphic mural" },
+    { src: "assets/img/studio-session-addventures", w: 2000, h: 1334, caption: "Studio session — Add Ventures Music", alt: "Three men posing together in a recording studio, one wearing an Add Ventures Music hoodie" },
+    { src: "assets/img/studio-session-duo", w: 1334, h: 2000, caption: "Recording studio session", alt: "Two men posing in a red-walled recording studio with a platinum plaque on the wall" },
+    { src: "assets/img/neon-portrait", w: 540, h: 808, caption: "Portrait under neon", alt: "Figure in a bucket hat silhouetted against a yellow neon sign and greenery" }
   ],
 
   aboutImage: { src: "assets/img/operator-rig", alt: "Camera operator with a cinema rig and top monitor during an outdoor interview shoot" }

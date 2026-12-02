@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,300..900;1,100,400&display=swap">
 <link rel="preload" as="image" href="assets/img/set-redteal-1600.webp" imagesrcset="assets/img/set-redteal-800.webp 800w, assets/img/set-redteal-1600.webp 1284w" imagesizes="100vw">
-<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/style.css?v=8">
 <script>document.documentElement.classList.replace('no-js','js')</script>
 
 <script type="application/ld+json">
@@ -49,6 +49,8 @@
   <nav id="nav-links" class="nav__links" aria-label="Primary">
     <a href="#experience">Experience</a>
     <a href="#work">Work</a>
+    <a href="#film">Film &amp; trailers</a>
+    <a href="#social">Social</a>
     <a href="#credits">Credits</a>
     <a href="#bts">Behind the scenes</a>
     <a href="#about">About</a>
@@ -74,13 +76,29 @@
     <div class="hero__row">
       <div class="hero__ctas">
         <a class="btn btn--solid" href="#work">View selected work</a>
+        <a class="btn" href="#film">Film &amp; trailers</a>
+        <a class="btn" href="#social">Social content</a>
         <a class="btn" href="#experience">Professional experience</a>
         <a class="btn btn--ghost" href="#contact">Contact</a>
       </div>
       <button class="hero__play" id="hero-play" type="button">
         <span class="hero__play-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
-        <span class="hero__play-text"><span>Play featured film</span><small id="hero-play-label">Lance Stephenson — “Oh You Love Me Now”</small></span>
+        <span class="hero__play-text"><span>Play featured film</span><small id="hero-play-label">BALLIN — Drama Trailer</small></span>
       </button>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== FEATURED FILM -->
+<section class="band feature" id="featured-film" aria-labelledby="feature-title">
+  <div class="wrap feature__grid">
+    <div class="feature__media" id="feature-media"></div>
+    <div class="feature__text">
+      <p class="feature__kicker" id="feature-kind"></p>
+      <h2 id="feature-title" class="feature__title"></h2>
+      <p class="feature__project" id="feature-project"></p>
+      <dl class="feature__credits" id="feature-credits"></dl>
+      <a class="btn" href="#film">More from the film</a>
     </div>
   </div>
 </section>
@@ -158,6 +176,28 @@
       </button>
       <div class="archive__body" id="archive" hidden></div>
     </div>
+  </div>
+</section>
+
+<!-- ============================== FILM & NARRATIVE -->
+<section class="band band--alt" id="film" aria-labelledby="film-title">
+  <div class="wrap">
+    <header class="head">
+      <h2 id="film-title">Film &amp; narrative production</h2>
+      <p class="head__lede" id="film-lede"></p>
+    </header>
+    <div class="fgrid" id="film-grid"></div>
+  </div>
+</section>
+
+<!-- ============================== SOCIAL CONTENT -->
+<section class="band" id="social" aria-labelledby="social-title">
+  <div class="wrap">
+    <header class="head">
+      <h2 id="social-title">Social content</h2>
+      <p class="head__lede" id="social-lede"></p>
+    </header>
+    <ul class="ig" id="ig-grid"></ul>
   </div>
 </section>
 
@@ -242,7 +282,7 @@
   </div>
 </noscript>
 
-<script src="data/site-data.js"></script>
-<script src="assets/js/main.js"></script>
+<script src="data/site-data.js?v=8"></script>
+<script src="assets/js/main.js?v=8"></script>
 </body>
 </html>

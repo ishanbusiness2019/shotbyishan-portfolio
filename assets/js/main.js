@@ -91,7 +91,7 @@
     const track = $('#sc-track'), vp = $('#sc-viewport'), box = $('#showcase');
     const yt = work.map(w => ({ k: 'yt', w }));
     // only reels with real visuals go in the strip; the rest stay in the archive
-    const ig = reels.map((r, i) => ({ k: 'ig', r, n: i + 1 })).filter(x => x.r.poster || x.r.preview);
+    const ig = reels.map((r, i) => ({ k: 'ig', r, n: i + 1 })).filter(x => x.r.showcase && (x.r.poster || x.r.preview));
     const G0 = S.gallery || [];
     const st = (S.showcaseStills || []).map(x => ({ k: 'st', x, gi: G0.findIndex(g => g.src === x.src) }));
     // rhythm: two productions, one reel, one on-set still — so every screen shows a mix of work types
@@ -205,20 +205,72 @@
     }
   }
 
+  /* ---------- social content: all reels as a 9:16 gallery (covers are the reels' own, stored locally) */
+  {
+    const accts = [...new Set(reels.map(r => r.account).filter(Boolean))];
+    $('#social-lede').innerHTML = `${reels.length} reels shot and edited for ${accts.map(a => `<a href="https://www.instagram.com/${esc(a)}/" target="_blank" rel="noopener">@${esc(a)}</a>`).join(', ') || 'Instagram'} (ClashTV / Clash Basketball): streetball coverage, player spotlights, league promos and event recaps. Tap a reel to preview it, or open the original post on Instagram.`;
+    $('#ig-grid').innerHTML = reels.map((r, i) => {
+      const label = r.title || `Reel ${pad(i + 1)}`;
+      return `<li class="ig__item rv">
+        <button type="button" class="ig__btn" data-reel="${esc(r.id)}" aria-label="Preview reel: ${esc(label)}">
+          ${r.poster ? `<img class="ig__bg" src="${esc(r.poster)}" alt="" loading="lazy" decoding="async" aria-hidden="true"><img class="ig__img" src="${esc(r.poster)}" alt="" loading="lazy" decoding="async">` : ''}
+          <span class="ig__play" aria-hidden="true">${PLAY}</span>
+          <span class="ig__meta"><span class="ig__date">${[r.credit, r.date].filter(Boolean).map(esc).join(' · ')}</span><b>${esc(label)}</b></span>
+        </button>
+        <a class="ig__ext" href="${igUrl(r.id)}" target="_blank" rel="noopener" aria-label="Open on Instagram: ${esc(label)}">Instagram ↗</a>
+      </li>`;
+    }).join('');
+    $('#ig-grid').querySelectorAll('.ig__img').forEach(im => im.addEventListener('error', () => im.closest('.ig__btn').classList.add('is-fallback')));
+  }
+
+  /* ---------- film & narrative: featured film (inline, sound on demand) + clip gallery */
+  const F = S.film || null;
+  const ratioCls = r => r === '9:16' ? 'v916' : r === '1:1' ? 'v11' : 'v16';
+  const filmById = {};
+  if (F) {
+    const fe = F.featured; filmById[fe.id] = fe; (F.clips || []).forEach(c => { filmById[c.id] = c; });
+    $('#feature-kind').textContent = fe.kind || 'Featured film';
+    $('#feature-title').textContent = fe.title;
+    $('#feature-project').textContent = [F.project, F.role].filter(Boolean).join(' · ');
+    $('#feature-credits').innerHTML = (F.onScreenCredits || []).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
+    const fm = $('#feature-media');
+    fm.innerHTML = `<button type="button" class="feature__poster ${ratioCls(fe.ratio)}" aria-label="Play ${esc(fe.title)} with sound">
+        <img src="${esc(fe.poster)}" alt="" decoding="async" fetchpriority="high">
+        <span class="feature__play"><b>${PLAY}</b><span>Play film${fe.duration ? ` · ${esc(fe.duration)}` : ''}</span></span>
+      </button>`;
+    fm.querySelector('button').addEventListener('click', () => {
+      fm.innerHTML = `<div class="${ratioCls(fe.ratio)}"><video src="${esc(fe.src)}" poster="${esc(fe.poster)}" controls autoplay playsinline preload="auto"></video></div>`;
+      fm.querySelector('video').focus();
+    });
+    $('#film-lede').textContent = `Film trailers, behind-the-scenes and commercial entertainment work. Film credits shown are those that appear on screen. Clips load only when played.`;
+    const COM = S.commercial || [];
+    COM.forEach(g => (g.clips || []).forEach(c => { filmById[c.id] = c; }));
+    const fcard = c => {
+      const [a, b] = (c.ratio || '16:9').split(':').map(Number), q = (a / b).toFixed(3);
+      return `<button type="button" class="fcard rv" data-film="${esc(c.id)}" style="--q:${q}" aria-label="Play ${esc(c.title)}">
+        <img src="${esc(c.poster)}" alt="" loading="lazy" decoding="async">
+        <span class="fcard__meta"><span class="fcard__kind">${esc(c.kind || '')}${c.duration ? ' · ' + esc(c.duration) : ''}</span><b>${esc(c.title)}</b></span>
+        <span class="sc__play" aria-hidden="true">${PLAY}</span>
+      </button>`;
+    };
+    const group = (title, role, note, clips) => `<div class="fgroup">
+        <header class="fgroup__head"><h3>${esc(title)}</h3>${role ? `<p class="fgroup__role">${esc(role)}</p>` : ''}${note ? `<p class="fgroup__note">${esc(note)}</p>` : ''}</header>
+        <div class="fgrid">${clips.map(fcard).join('')}</div></div>`;
+    $('#film-grid').innerHTML = group(F.project, F.role, '', F.clips || []) +
+      COM.map(g => group(g.project, g.role, g.context, g.clips || [])).join('');
+  } else { $('#featured-film')?.remove(); $('#film')?.remove(); }
+
   /* ---------- full archive: every submitted link is preserved here */
   const extra = S.extraVideos || [];
-  const total = work.length + reels.length + extra.length;
+  const total = work.length + extra.length;
   $('#archive-count').textContent = `${total} videos`;
   const row = (n, title, sub, actions) => `<li><span class="n">${pad(n)}</span><span class="t"><b>${title}</b><span>${sub}</span></span><span class="act">${actions}</span></li>`;
   const ytRows = work.map((w, i) => row(i + 1, `${esc(w.artist)} — ${esc(w.title)}`, `YouTube${w.role ? ' · ' + esc(w.role) : ''}`,
     `<button class="chip" type="button" data-play="${esc(w.id)}">Play</button><a class="chip chip--sec" href="${ytUrl(w.youtubeId)}" target="_blank" rel="noopener">YouTube ↗</a>`));
-  const igRows = reels.map((r, i) => row(i + 1, r.title ? esc(r.title) : `Instagram reel ${pad(i + 1)}`, `Instagram · Shot &amp; edited`,
-    `<button class="chip" type="button" data-reel="${esc(r.id)}">Preview</button><a class="chip chip--sec" href="${igUrl(r.id)}" target="_blank" rel="noopener">Instagram ↗</a>`));
   const exRows = extra.map((x, i) => row(i + 1, esc(x.title || 'Video'), `${esc(x.category || 'Video')}${x.role ? ' · ' + esc(x.role) : ''}`,
     `<a class="chip" href="${esc(x.url)}" target="_blank" rel="noopener">Watch ↗</a>`));
   $('#archive').innerHTML =
     `<h4>YouTube — ${work.length}</h4><ul class="alist">${ytRows.join('')}</ul>` +
-    `<h4>Instagram reels — ${reels.length}</h4><ul class="alist">${igRows.join('')}</ul>` +
     (extra.length ? `<h4>Additional work — ${extra.length}</h4><ul class="alist">${exRows.join('')}</ul>` : '');
   const at = $('#archive-toggle'), ab = $('#archive');
   at.addEventListener('click', () => { const o = at.getAttribute('aria-expanded') === 'true'; at.setAttribute('aria-expanded', String(!o)); ab.hidden = o; });
@@ -242,18 +294,25 @@
   $('#credits-body').innerHTML = `
     <div class="rv"><h3>Employment &amp; leadership</h3>${crList(C.employment)}</div>
     <div class="rv"><h3>Production credits</h3>${crList(C.production)}</div>
-    <div class="rv"><h3>Artists &amp; collaborators</h3><p class="names">${(C.artists || []).map(a => `<span>${esc(a)}</span>`).join('<i aria-hidden="true">/</i> ')}</p></div>`;
+    <div class="rv"><h3>${esc(C.artistsTitle || 'Artists & collaborators')}</h3>${(C.executives || []).length ? crList(C.executives) : ''}<p class="names">${(C.artists || []).map(a => `<span>${esc(a)}</span>`).join('<i aria-hidden="true">/</i> ')}</p></div>`;
   $('#credits-note').textContent = C.note || '';
 
   /* ---------- gallery */
   const G = S.gallery || [];
   $('#gallery').innerHTML = G.map((g, i) => `
     <figure class="shot rv">
-      <button type="button" data-shot="${i}" aria-label="Enlarge: ${esc(g.caption)}">
-        ${img(g.src, g.alt, '(max-width:600px) 50vw, (max-width:1020px) 50vw, 400px').replace('<img ', `<img width="${+g.w || ''}" height="${+g.h || ''}" `)}
+      <button type="button" data-shot="${i}" aria-label="${g.video ? 'Play' : 'Enlarge'}: ${esc(g.caption)}">
+        ${g.video
+          ? `<video class="shot__vid" src="${esc(g.video)}" poster="${esc(g.src)}-800.webp" width="${+g.w || ''}" height="${+g.h || ''}" muted loop playsinline preload="none" aria-label="${esc(g.alt)}"></video>`
+          : img(g.src, g.alt, '(max-width:600px) 50vw, (max-width:1020px) 50vw, 400px').replace('<img ', `<img width="${+g.w || ''}" height="${+g.h || ''}" `)}
       </button>
       <figcaption>${esc(g.caption)}</figcaption>
     </figure>`).join('');
+
+  if ('IntersectionObserver' in window && !reduced) {
+    const vio = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); }), { threshold: .35 });
+    document.querySelectorAll('.shot__vid').forEach(v => vio.observe(v));
+  }
 
   /* ---------- about */
   if (S.aboutImage) $('#about-img').innerHTML = img(S.aboutImage.src, S.aboutImage.alt, '(max-width:900px) 100vw, 50vw');
@@ -274,7 +333,9 @@
   /* ---------- hero: featured film + optional background loop */
   const H = S.hero || {};
   const hf = byId[H.featuredId] || featured[0];
-  if (hf) $('#hero-play-label').textContent = `${hf.artist} — “${hf.title}”`;
+  const heroFilm = S.film && S.film.featured;
+  if (heroFilm) $('#hero-play-label').textContent = heroFilm.title;
+  else if (hf) $('#hero-play-label').textContent = `${hf.artist} — “${hf.title}”`;
   else $('#hero-play').remove();
   if (H.backgroundVideo && !reduced) {
     const v = document.createElement('video');
@@ -296,20 +357,27 @@
     stage.innerHTML = `<div class="v16"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(w.youtubeId)}?autoplay=1&rel=0&playsinline=1&modestbranding=1" title="${esc(w.artist)} — ${esc(w.title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`;
     ext.href = ytUrl(w.youtubeId); ext.textContent = 'Open on YouTube ↗'; ext.hidden = false; setNav(false); shotIdx = -1; open();
   };
+  const playFilm = c => {
+    vt.textContent = c.title;
+    stage.innerHTML = `<div class="${ratioCls(c.ratio)}"><video src="${esc(c.src)}" poster="${esc(c.poster)}" controls autoplay playsinline preload="auto"></video></div>`;
+    ext.hidden = true; setNav(false); shotIdx = -1; open();
+  };
   const playIG = id => {
-    const n = reels.findIndex(r => r.id === id);
-    vt.textContent = reels[n]?.title || `Instagram reel ${pad(n + 1)}`;
-    stage.innerHTML = `<div class="v916"><iframe src="https://www.instagram.com/reel/${encodeURIComponent(id)}/embed/" title="Instagram reel by @shotbyishan" allow="encrypted-media; picture-in-picture" scrolling="no"></iframe></div>`;
+    const n = reels.findIndex(r => r.id === id), r = reels[n] || {};
+    vt.textContent = r.title || `Instagram reel ${pad(n + 1)}`;
+    stage.innerHTML = `<div class="v916 v916--ig"><iframe src="https://www.instagram.com/reel/${encodeURIComponent(id)}/embed/" title="Instagram reel by @${esc(r.account || 'shotbyishan')}" allow="encrypted-media; picture-in-picture" scrolling="no"></iframe></div>`;
     ext.href = igUrl(id); ext.textContent = 'Open on Instagram ↗'; ext.hidden = false; setNav(false); shotIdx = -1; open();
   };
   const showShot = i => {
     shotIdx = (i + G.length) % G.length; const g = G[shotIdx];
     vt.textContent = `${g.caption}  ·  ${shotIdx + 1} / ${G.length}`;
-    stage.innerHTML = `<img src="${esc(g.src)}-1600.webp" alt="${esc(g.alt)}">`;
+    stage.innerHTML = g.video
+      ? `<div class="v916"><video src="${esc(g.video)}" poster="${esc(g.src)}-1600.webp" controls autoplay muted loop playsinline aria-label="${esc(g.alt)}"></video></div>`
+      : `<img src="${esc(g.src)}-1600.webp" alt="${esc(g.alt)}">`;
     ext.hidden = true; setNav(true); open();
   };
   const close = () => dlg.open && dlg.close();
-  dlg.addEventListener('close', () => { stage.innerHTML = ''; shotIdx = -1; opener?.focus?.(); });
+  dlg.addEventListener('close', () => { if (dlg.open) return; stage.innerHTML = ''; shotIdx = -1; opener?.focus?.(); });
   dlg.addEventListener('click', e => { if (e.target === dlg) close(); });
   $('#viewer-close').addEventListener('click', close);
   prev.addEventListener('click', () => showShot(shotIdx - 1));
@@ -322,9 +390,10 @@
   document.addEventListener('click', e => {
     const p = e.target.closest('[data-play]'); if (p && byId[p.dataset.play]) return playYT(byId[p.dataset.play]);
     const r = e.target.closest('[data-reel]'); if (r) return playIG(r.dataset.reel);
+    const fl = e.target.closest('[data-film]'); if (fl && filmById[fl.dataset.film]) return playFilm(filmById[fl.dataset.film]);
     const s = e.target.closest('[data-shot]'); if (s) return showShot(+s.dataset.shot);
   });
-  $('#hero-play')?.addEventListener('click', () => hf && playYT(hf));
+  $('#hero-play')?.addEventListener('click', () => heroFilm ? playFilm(heroFilm) : hf && playYT(hf));
 
   /* ---------- nav: solid on scroll, mobile menu, current section */
   const nav = $('.nav'), tog = $('.nav__toggle'), menu = $('#nav-links');
